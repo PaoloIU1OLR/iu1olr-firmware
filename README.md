@@ -57,9 +57,8 @@ Per un nuovo progetto aggiungi un blocco in `builds` con `id`, `device`, `chip` 
 
 ## Repository privati
 
-`OLR-hamsuite-TAB5` non risulta pubblico: finché è privato viene usata la copia in `seed/`.
-Per leggere le sue Release crea un token *fine-grained* con permesso **Contents: Read** su quel repository
-e salvalo in `iu1olr-firmware` → *Settings → Secrets and variables → Actions* con nome **`FW_TOKEN`**.
+Se un giorno un progetto diventa privato, crea un token *fine-grained* con permesso **Contents: Read**
+su quel repository e salvalo qui in *Settings → Secrets and variables → Actions* con nome **`FW_TOKEN`**.
 
 ## Prova in locale
 
