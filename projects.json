@@ -1,0 +1,53 @@
+{
+  "site": {
+    "title": "IU1OLR Firmware",
+    "callsign": "IU1OLR",
+    "github": "https://github.com/PaoloIU1OLR",
+    "youtube": "https://youtube.com/@iu1olr",
+    "paypal": "https://paypal.me/PaoloRendano",
+    "baud_rate": 921600
+  },
+  "default_asset_regex": "(?i)(merged|full|m5burner).*\\.bin$",
+  "groups": [
+    {
+      "id": "olr-suite",
+      "title": { "it": "OLR Ham Suite", "en": "OLR Ham Suite" },
+      "desc": {
+        "it": "Suite radioamatoriale: QRP Log, CW Trainer e CW Assist, DX Cluster, POTA/SOTA, satelliti con Doppler, controllo IC-705 e QMX.",
+        "en": "Amateur radio suite: QRP log, CW trainer and CW Assist, DX Cluster, POTA/SOTA, satellite tracking with Doppler, IC-705 and QMX control."
+      },
+      "builds": [
+        { "id": "suite-cardputer", "device": "Cardputer ADV", "chip": "ESP32-S3",
+          "repo": "PaoloIU1OLR/SuiteQRPCardputer" },
+        { "id": "suite-tab5", "device": "Tab5", "chip": "ESP32-P4",
+          "repo": "PaoloIU1OLR/OLR-hamsuite-TAB5" }
+      ]
+    },
+    {
+      "id": "nanovna",
+      "title": { "it": "NanoVNA remoto", "en": "Remote NanoVNA" },
+      "desc": {
+        "it": "Collega un NanoVNA-H e controllalo dal telefono, tablet o PC via WiFi: SWR, Smith, impedenza, preset bande radioamatoriali, export .s1p/.csv.",
+        "en": "Connect a NanoVNA-H and control it from your phone, tablet or PC over WiFi: SWR, Smith chart, impedance, ham band presets, .s1p/.csv export."
+      },
+      "builds": [
+        { "id": "nanoadv", "device": "Cardputer ADV", "chip": "ESP32-S3",
+          "repo": "PaoloIU1OLR/NanoADV", "name": "nanoAdv" },
+        { "id": "nanotab", "device": "Tab5", "chip": "ESP32-P4",
+          "repo": "PaoloIU1OLR/NanoTab", "name": "nanoTab" }
+      ]
+    },
+    {
+      "id": "tabsdr",
+      "title": { "it": "TABSdr", "en": "TABSdr" },
+      "desc": {
+        "it": "Ricevitore HF dai web-SDR pubblici via WiFi: spettro e waterfall, bande radioamatoriali, SSB/CW/AM, decoder CW integrato.",
+        "en": "HF receiver using public web-SDRs over WiFi: spectrum and waterfall, ham bands, SSB/CW/AM, built-in CW decoder."
+      },
+      "builds": [
+        { "id": "tabsdr", "device": "Tab5", "chip": "ESP32-P4",
+          "repo": "PaoloIU1OLR/TABSdr" }
+      ]
+    }
+  ]
+}

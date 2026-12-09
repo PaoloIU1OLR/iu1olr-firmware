@@ -1,0 +1,23 @@
+# Da copiare in OGNI repository di progetto (NanoADV, NanoTab, TABSdr, ...)
+# nel percorso:  .github/workflows/notify-flasher.yml
+#
+# Quando pubblichi una Release nel progetto, avvisa subito il web flasher
+# che si ricostruisce con il nuovo firmware (senza aspettare il controllo notturno).
+#
+# Serve un segreto FLASHER_TOKEN nel repository del progetto: un token
+# "fine-grained" con accesso al solo repository iu1olr-firmware e
+# permesso "Contents: Read and write".
+name: Avvisa web flasher
+on:
+  release:
+    types: [published]
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sS -f -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.FLASHER_TOKEN }}" \
+            https://api.github.com/repos/PaoloIU1OLR/iu1olr-firmware/dispatches \
+            -d '{"event_type":"firmware-release","client_payload":{"repo":"${{ github.repository }}","tag":"${{ github.event.release.tag_name }}"}}'

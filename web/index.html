@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IU1OLR Firmware – Web Flasher</title>
+<meta name="description" content="Install IU1OLR amateur radio firmware for M5Stack Cardputer ADV and Tab5 from your browser, or download the .bin for M5Launcher.">
+<script type="module" src="https://unpkg.com/tasmota-esp-web-tools@12.3.3/dist/web/install-button.js?module"></script>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#151b23; --panel2:#1b2330; --line:#2a3443;
+    --text:#e6edf3; --muted:#9aa7b4; --accent:#ffb000; --accent2:#3ddc84; --link:#6cb6ff;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--link)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#121a26,#0d1117)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 0 22px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:10px;background:var(--accent);color:#111;
+        display:grid;place-items:center;font-weight:800;font-family:ui-monospace,Consolas,monospace}
+  h1{margin:0;font-size:1.55rem;letter-spacing:.2px}
+  .sub{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+  .lang button{background:var(--panel2);color:var(--muted);border:1px solid var(--line);
+        padding:6px 11px;cursor:pointer;font-weight:600}
+  .lang button:first-child{border-radius:8px 0 0 8px}
+  .lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+  .lang button.on{background:var(--accent);color:#111;border-color:var(--accent)}
+  .notice{margin:20px 0 0;padding:12px 16px;border-radius:10px;background:#2b2111;border:1px solid #5a4318;
+          color:#ffd79a;display:none}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 6px}
+  .chip{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;
+        padding:7px 14px;cursor:pointer;font-size:.92rem}
+  .chip.on{border-color:var(--accent);color:var(--accent)}
+  main .grid{display:grid;gap:18px;margin:16px 0 40px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h2{margin:0 0 4px;font-size:1.3rem}
+  .card p.desc{margin:0 0 14px;color:var(--muted)}
+  .devices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .dev{font-size:.82rem;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+  .dev b{color:var(--accent2);font-weight:600}
+  .install{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:11px 18px;
+       font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none}
+  .btn.primary{background:var(--accent);color:#111}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .hint{color:var(--muted);font-size:.88rem}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{text-align:left;padding:9px 8px;border-top:1px solid var(--line);vertical-align:middle}
+  th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
+  td .dl{display:inline-block;margin:2px 6px 2px 0;padding:5px 10px;border-radius:8px;
+         background:var(--panel2);border:1px solid var(--line);text-decoration:none;color:var(--text);white-space:nowrap}
+  td .dl:hover{border-color:var(--link)}
+  td .dl small{color:var(--muted)}
+  .ver{font-family:ui-monospace,Consolas,monospace}
+  section.help{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:40px}
+  section.help .card h3{margin:0 0 8px;font-size:1.05rem;color:var(--accent)}
+  section.help ol{margin:0;padding-left:20px;color:var(--text)}
+  section.help li{margin:4px 0}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding:22px 0 40px}
+  footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+  .empty{color:var(--muted);padding:30px 0}
+  @media (max-width:640px){ th:nth-child(3),td:nth-child(3){display:none} .top{flex-direction:column;align-items:flex-start} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">OLR</div>
+        <div>
+          <h1 data-i18n="title">Firmware IU1OLR</h1>
+          <p class="sub" data-i18n="subtitle">Firmware radioamatoriali per M5Stack Cardputer ADV e Tab5</p>
+        </div>
+      </div>
+      <div class="lang"><button data-l="it">IT</button><button data-l="en">EN</button></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" id="noserial" data-i18n="noserial"></div>
+
+  <div class="filters" id="filters">
+    <button class="chip on" data-f="all" data-i18n="all">Tutti</button>
+    <button class="chip" data-f="Cardputer ADV">Cardputer ADV</button>
+    <button class="chip" data-f="Tab5">Tab5</button>
+  </div>
+
+  <div class="grid" id="grid"><div class="empty">…</div></div>
+
+  <section class="help">
+    <div class="card">
+      <h3 data-i18n="h_web">Installa dal browser</h3>
+      <ol data-i18n-list="s_web"></ol>
+    </div>
+    <div class="card">
+      <h3 data-i18n="h_launcher">Con M5Launcher (SD)</h3>
+      <ol data-i18n-list="s_launcher"></ol>
+    </div>
+    <div class="card">
+      <h3 data-i18n="h_other">M5Burner / esptool</h3>
+      <ol data-i18n-list="s_other"></ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links" id="links"></div>
+    <div data-i18n="license">Uso libero non commerciale (PolyForm Noncommercial). 73 de IU1OLR</div>
+    <div id="gen" style="margin-top:6px;font-size:.8rem"></div>
+  </div>
+</footer>
+
+<script>
+const T = {
+  it: {
+    title: "Firmware IU1OLR",
+    subtitle: "Firmware radioamatoriali per M5Stack Cardputer ADV e Tab5",
+    noserial: "Il tuo browser non supporta l'installazione via USB. Usa Chrome o Edge su computer per il pulsante Installa. Puoi comunque scaricare i file .bin qui sotto.",
+    all: "Tutti",
+    install: "Installa",
+    install_hint: "Collega il dispositivo via USB: viene installata automaticamente la versione giusta.",
+    device: "Dispositivo", version: "Versione", date: "Data", download: "Scarica",
+    launcher: "Launcher", full: "Completo", source: "Sorgenti",
+    h_web: "Installa dal browser",
+    s_web: [
+      "Apri questa pagina con Chrome o Edge su un computer.",
+      "Collega il Cardputer o il Tab5 con un cavo USB dati.",
+      "Premi Installa, scegli la porta seriale e conferma.",
+      "Se il dispositivo non viene rilevato, mettilo in modalità download (Cardputer: tieni premuto G0 mentre colleghi il cavo) e riprova.",
+      "Attendi la fine: il dispositivo si riavvia con il nuovo firmware."
+    ],
+    h_launcher: "Con M5Launcher (SD)",
+    s_launcher: [
+      "Scarica il file «Launcher» del tuo dispositivo.",
+      "Copialo sulla microSD (FAT32).",
+      "Avvia M5Launcher, scegli SD e seleziona il file .bin.",
+      "Il Launcher installa l'app e la avvia."
+    ],
+    h_other: "M5Burner / esptool",
+    s_other: [
+      "I firmware sono anche su M5Burner: cerca «IU1OLR».",
+      "Con esptool usa il file «Completo» all'indirizzo 0x0:",
+      "esptool --chip auto write_flash 0x0 file_full.bin"
+    ],
+    license: "Uso libero non commerciale (PolyForm Noncommercial). Gradite le donazioni. 73 de IU1OLR",
+    updated: "Aggiornato",
+    nobuild: "Nessuna build per questo dispositivo."
+  },
+  en: {
+    title: "IU1OLR Firmware",
+    subtitle: "Amateur radio firmware for M5Stack Cardputer ADV and Tab5",
+    noserial: "Your browser cannot install over USB. Use Chrome or Edge on a computer for the Install button. You can still download the .bin files below.",
+    all: "All",
+    install: "Install",
+    install_hint: "Connect your device over USB: the right version is selected automatically.",
+    device: "Device", version: "Version", date: "Date", download: "Download",
+    launcher: "Launcher", full: "Full", source: "Source",
+    h_web: "Install from the browser",
+    s_web: [
+      "Open this page in Chrome or Edge on a computer.",
+      "Connect the Cardputer or Tab5 with a USB data cable.",
+      "Press Install, pick the serial port and confirm.",
+      "If the device is not detected, put it in download mode (Cardputer: hold G0 while plugging in the cable) and try again.",
+      "Wait until it finishes: the device reboots into the new firmware."
+    ],
+    h_launcher: "With M5Launcher (SD)",
+    s_launcher: [
+      "Download the «Launcher» file for your device.",
+      "Copy it to the microSD card (FAT32).",
+      "Start M5Launcher, choose SD and select the .bin file.",
+      "The Launcher installs and starts the app."
+    ],
+    h_other: "M5Burner / esptool",
+    s_other: [
+      "The firmware is also on M5Burner: search for «IU1OLR».",
+      "With esptool, flash the «Full» file at address 0x0:",
+      "esptool --chip auto write_flash 0x0 file_full.bin"
+    ],
+    license: "Free for non-commercial use (PolyForm Noncommercial). Donations welcome. 73 de IU1OLR",
+    updated: "Updated",
+    nobuild: "No build for this device."
+  }
+};
+
+let lang = null; try{ lang = localStorage.getItem("lang"); }catch(e){}
+if (lang!=="it" && lang!=="en") lang = (navigator.language||"").startsWith("it") ? "it" : "en";
+let filter = "all";
+let DATA = null;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const kb = n => n >= 1048576 ? (n/1048576).toFixed(2)+" MB" : Math.round(n/1024)+" KB";
+const fname = p => p.split("/").pop();
+
+function applyI18n(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (t[k]) el.textContent = t[k]; });
+  document.querySelectorAll("[data-i18n-list]").forEach(el => {
+    el.innerHTML = t[el.dataset.i18nList].map((s,i,a) =>
+      (el.dataset.i18nList==="s_other" && i===a.length-1) ? `<li style="list-style:none;margin-left:-20px"><code>${esc(s)}</code></li>` : `<li>${esc(s)}</li>`).join("");
+  });
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l===lang));
+}
+
+function render(){
+  const t = T[lang], grid = document.getElementById("grid");
+  if (!DATA){ return; }
+  const groups = DATA.groups.map(g => ({...g, shown: g.builds.filter(b => filter==="all" || b.device===filter)}))
+                            .filter(g => g.shown.length);
+  if (!groups.length){ grid.innerHTML = `<div class="empty">${esc(t.nobuild)}</div>`; return; }
+  grid.innerHTML = groups.map(g => `
+    <article class="card">
+      <h2>${esc(g.title[lang] || g.title.en)}</h2>
+      <p class="desc">${esc(g.desc[lang] || g.desc.en)}</p>
+      <div class="devices">${g.builds.map(b => `<span class="dev">${esc(b.device)} · <b class="ver">${esc(b.version)}</b></span>`).join("")}</div>
+      <div class="install">
+        <esp-web-install-button manifest="${esc(g.manifest)}" baud-rate="${DATA.site.baud_rate || 921600}">
+          <button slot="activate" class="btn primary">⚡ ${esc(t.install)}</button>
+        </esp-web-install-button>
+        <span class="hint">${esc(t.install_hint)}</span>
+      </div>
+      <table>
+        <thead><tr><th>${esc(t.device)}</th><th>${esc(t.version)}</th><th>${esc(t.date)}</th><th>${esc(t.download)}</th></tr></thead>
+        <tbody>${g.shown.map(b => `
+          <tr>
+            <td>${esc(b.device)}</td>
+            <td class="ver">${esc(b.version)}</td>
+            <td>${esc(b.date)}</td>
+            <td>
+              <a class="dl" href="${esc(b.launcher)}" download="${esc(fname(b.launcher))}">⬇ ${esc(t.launcher)} <small>${kb(b.launcher_size)}</small></a>
+              <a class="dl" href="${esc(b.full)}" download="${esc(fname(b.full))}">⬇ ${esc(t.full)} <small>${kb(b.full_size)}</small></a>
+              <a class="dl" href="${esc(b.release || b.repo)}" target="_blank" rel="noopener">GitHub</a>
+            </td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </article>`).join("");
+}
+
+function footer(){
+  if (!DATA) return;
+  const s = DATA.site;
+  document.getElementById("links").innerHTML =
+    `<a href="${esc(s.youtube)}" target="_blank" rel="noopener">YouTube</a>
+     <a href="${esc(s.github)}" target="_blank" rel="noopener">GitHub</a>
+     <a href="${esc(s.paypal)}" target="_blank" rel="noopener">PayPal</a>`;
+  document.getElementById("gen").textContent = `${T[lang].updated}: ${DATA.generated}`;
+}
+
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
+  lang = b.dataset.l; try{ localStorage.setItem("lang", lang); }catch(e){}
+  applyI18n(); render(); footer();
+});
+document.querySelectorAll("#filters .chip").forEach(c => c.onclick = () => {
+  filter = c.dataset.f;
+  document.querySelectorAll("#filters .chip").forEach(x => x.classList.toggle("on", x===c));
+  render();
+});
+
+if (!("serial" in navigator)) document.getElementById("noserial").style.display = "block";
+applyI18n();
+fetch("data.json", {cache:"no-store"}).then(r => r.json()).then(d => { DATA = d; render(); footer(); })
+  .catch(() => { document.getElementById("grid").innerHTML = '<div class="empty">data.json?</div>'; });
+</script>
+</body>
+</html>
