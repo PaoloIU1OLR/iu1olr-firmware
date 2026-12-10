@@ -49,6 +49,18 @@
         { "id": "tabsdr", "device": "Tab5", "chip": "ESP32-P4",
           "repo": "PaoloIU1OLR/TABSdr" }
       ]
+    },
+    {
+      "id": "ft891",
+      "title": { "it": "891Adv - FT-891 remoto", "en": "891Adv - FT-891 remote" },
+      "desc": {
+        "it": "Collega lo Yaesu FT-891 via USB e comandalo dal telefono, tablet o PC via WiFi: frequenza, bande, modi, livelli, DSP, misure e tutto il menu della radio, con profili salvabili.",
+        "en": "Connect a Yaesu FT-891 over USB and control it from your phone, tablet or PC over WiFi: frequency, bands, modes, levels, DSP, meters and the full radio menu, with savable profiles."
+      },
+      "builds": [
+        { "id": "891adv", "device": "Cardputer ADV", "chip": "ESP32-S3",
+          "repo": "PaoloIU1OLR/891adv", "name": "891Adv" }
+      ]
     }
   ]
 }
