@@ -21,7 +21,14 @@ iu1olr-firmware
    └─ pubblica su GitHub Pages
 ```
 
-Se un progetto non ha ancora Release (o il download fallisce) viene usata la copia in `seed/`.
+Oltre alle Release, il flasher legge anche la cartella **`bin/`** di ogni repository di progetto:
+i file chiamati `<nome>_vX.Y_merged.bin` (o `_full.bin`) sono presi come versioni pubblicate.
+Se la stessa versione c'è sia come Release sia in `bin/`, vince la Release.
+
+Per ogni dispositivo vengono mostrate l'**ultima versione** e la **precedente**
+(`keep_versions` in `projects.json`, predefinito 2): la precedente ha i suoi download e un suo pulsante Installa.
+
+Se un progetto non ha né Release né `bin/` (o il download fallisce) viene usata la copia in `seed/`.
 
 ## Prima installazione (una volta sola)
 
@@ -42,6 +49,8 @@ Nel repository del **progetto** (es. NanoTab):
    (quello generato da Arduino come `*.ino.merged.bin`, oppure il tuo `_full.bin`).
    Puoi allegare anche altri file: viene preso il primo che contiene `merged`, `full` o `m5burner`.
 4. *Publish release*.
+
+In alternativa basta caricare `nome_vX.Y_merged.bin` nella cartella `bin/` del progetto.
 
 Il flasher si aggiorna da solo **entro la notte**. Per averlo subito:
 - *Actions → Run workflow* nel repository `iu1olr-firmware`, oppure

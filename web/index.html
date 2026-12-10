@@ -56,6 +56,10 @@
   td .dl:hover{border-color:var(--link)}
   td .dl small{color:var(--muted)}
   .ver{font-family:ui-monospace,Consolas,monospace}
+  tr.prev td{color:var(--muted);font-size:.88rem}
+  tr.prev .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);font-size:.72rem;font-family:system-ui,sans-serif}
+  .btn.small{padding:5px 10px;font-size:.85rem;font-weight:600;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+  .btn.small:hover{border-color:var(--accent)}
   section.help{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:40px}
   section.help .card h3{margin:0 0 8px;font-size:1.05rem;color:var(--accent)}
   section.help ol{margin:0;padding-left:20px;color:var(--text)}
@@ -128,6 +132,7 @@ const T = {
     install_hint: "Collega il dispositivo via USB: viene installata automaticamente la versione giusta.",
     device: "Dispositivo", version: "Versione", date: "Data", download: "Scarica",
     launcher: "Launcher", full: "Completo", source: "Sorgenti",
+    previous: "precedente", install_this: "Installa questa",
     h_web: "Installa dal browser",
     s_web: [
       "Apri questa pagina con Chrome o Edge su un computer.",
@@ -162,6 +167,7 @@ const T = {
     install_hint: "Connect your device over USB: the right version is selected automatically.",
     device: "Device", version: "Version", date: "Date", download: "Download",
     launcher: "Launcher", full: "Full", source: "Source",
+    previous: "previous", install_this: "Install this one",
     h_web: "Install from the browser",
     s_web: [
       "Open this page in Chrome or Edge on a computer.",
@@ -238,7 +244,17 @@ function render(){
               <a class="dl" href="${esc(b.full)}" download="${esc(fname(b.full))}">⬇ ${esc(t.full)} <small>${kb(b.full_size)}</small></a>
               <a class="dl" href="${esc(b.release || b.repo)}" target="_blank" rel="noopener">GitHub</a>
             </td>
-          </tr>`).join("")}
+          </tr>${(b.previous || []).map(p => `
+          <tr class="prev">
+            <td>${esc(b.device)}</td>
+            <td class="ver">${esc(p.version)}<span class="tag">${esc(t.previous)}</span></td>
+            <td>${esc(p.date)}</td>
+            <td>
+              <a class="dl" href="${esc(p.launcher)}" download="${esc(fname(p.launcher))}">⬇ ${esc(t.launcher)} <small>${kb(p.launcher_size)}</small></a>
+              <a class="dl" href="${esc(p.full)}" download="${esc(fname(p.full))}">⬇ ${esc(t.full)} <small>${kb(p.full_size)}</small></a>
+              ${p.manifest ? `<esp-web-install-button manifest="${esc(p.manifest)}" baud-rate="${DATA.site.baud_rate || 921600}"><button slot="activate" class="btn small">⚡ ${esc(t.install_this)}</button></esp-web-install-button>` : ""}
+            </td>
+          </tr>`).join("")}`).join("")}
         </tbody>
       </table>
     </article>`).join("");

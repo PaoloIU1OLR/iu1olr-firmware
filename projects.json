@@ -5,7 +5,8 @@
     "github": "https://github.com/PaoloIU1OLR",
     "youtube": "https://youtube.com/@iu1olr",
     "paypal": "https://paypal.me/PaoloRendano",
-    "baud_rate": 921600
+    "baud_rate": 921600,
+    "keep_versions": 2
   },
   "default_asset_regex": "(?i)(merged|full|m5burner).*\\.bin$",
   "groups": [
