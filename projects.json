@@ -73,6 +73,18 @@
         { "id": "yaesuadv", "device": "Cardputer ADV", "chip": "ESP32-S3",
           "repo": "PaoloIU1OLR/YaesuAdv", "name": "YaesuAdv" }
       ]
+    },
+    {
+      "id": "cwsense",
+      "title": { "it": "CW Sense - decoder CW intelligente", "en": "CW Sense - smart CW decoder" },
+      "desc": {
+        "it": "Decodifica il CW dai microfoni del Tab5 appoggiato vicino alla radio e capisce il QSO: divide le parole attaccate, corregge gli errori dal contesto, deduce nominativi, nome, QTH, RST e referenze POTA/SOTA. Vista a chat con le due stazioni o vista testo, salvataggio del QSO su SD. Demo inclusa.",
+        "en": "Decodes CW from the Tab5's microphones placed near the radio and understands the QSO: splits run-together words, fixes errors from context, deduces callsigns, name, QTH, RST and POTA/SOTA references. Two-station chat view or text view, QSO saved to SD. Demo included."
+      },
+      "builds": [
+        { "id": "cwsense", "device": "Tab5", "chip": "ESP32-P4",
+          "repo": "PaoloIU1OLR/CW-Sense-Tab5", "name": "CW Sense" }
+      ]
     }
   ]
 }
