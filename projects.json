@@ -64,14 +64,16 @@
     },
     {
       "id": "yaesu",
-      "title": { "it": "YaesuAdv - Yaesu remoto (BETA)", "en": "YaesuAdv - Yaesu remote (BETA)" },
+      "title": { "it": "YaesuAdv / YaesuTab - Yaesu remoto (BETA)", "en": "YaesuAdv / YaesuTab - Yaesu remote (BETA)" },
       "desc": {
-        "it": "Comanda via WiFi le radio Yaesu (FT-891, FT-991/A, FTDX10, FTDX101, FT-710) collegate al Cardputer con un cavo USB: frequenza, modi, filtri, memorie e tutto il menu della radio. Modello e velocita' CAT riconosciuti da soli. BETA: solo l'FT-891 e' stato provato, servono test e segnalazioni a iu1oscarlimaradio@gmail.com.",
-        "en": "Control Yaesu radios (FT-891, FT-991/A, FTDX10, FTDX101, FT-710) over WiFi, connected to the Cardputer with one USB cable: frequency, modes, filters, memories and the full radio menu. Radio model and CAT baud rate detected automatically. BETA: only the FT-891 has been tested, please send tests and reports to iu1oscarlimaradio@gmail.com."
+        "it": "Comanda via WiFi le radio Yaesu (FT-891, FT-991/A, FTDX10, FTDX101, FT-710) collegate con un cavo USB al Cardputer ADV (YaesuAdv) o al Tab5 (YaesuTab): frequenza, modi, filtri, memorie e tutto il menu della radio. Sul Tab5 si gestisce tutto anche dallo schermo touch. Modello e velocita' CAT riconosciuti da soli. BETA: solo l'FT-891 con il Cardputer e' stato provato, servono test e segnalazioni a iu1oscarlimaradio@gmail.com.",
+        "en": "Control Yaesu radios (FT-891, FT-991/A, FTDX10, FTDX101, FT-710) over WiFi, connected with one USB cable to the Cardputer ADV (YaesuAdv) or to the Tab5 (YaesuTab): frequency, modes, filters, memories and the full radio menu. On the Tab5 everything is also on the touch screen. Radio model and CAT baud rate detected automatically. BETA: only the FT-891 with the Cardputer has been tested, please send tests and reports to iu1oscarlimaradio@gmail.com."
       },
       "builds": [
         { "id": "yaesuadv", "device": "Cardputer ADV", "chip": "ESP32-S3",
-          "repo": "PaoloIU1OLR/YaesuAdv", "name": "YaesuAdv" }
+          "repo": "PaoloIU1OLR/YaesuAdv", "name": "YaesuAdv" },
+        { "id": "yaesutab", "device": "Tab5", "chip": "ESP32-P4",
+          "repo": "PaoloIU1OLR/Yaesu-tab-remote", "name": "YaesuTab" }
       ]
     },
     {
