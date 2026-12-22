@@ -97,7 +97,7 @@
       },
       "builds": [
         { "id": "dvtab", "device": "Tab5", "chip": "ESP32-P4",
-          "repo": "PaoloIU1OLR/iu1olr-firmware", "name": "DVTab" }
+          "repo": "PaoloIU1OLR/DVTab-Hotspot-DM32", "name": "DVTab" }
       ]
     }
   ]
