@@ -87,6 +87,18 @@
         { "id": "cwsense", "device": "Tab5", "chip": "ESP32-P4",
           "repo": "PaoloIU1OLR/CW-Sense-Tab5", "name": "CW Sense" }
       ]
+    },
+    {
+      "id": "dvtab",
+      "title": { "it": "DVTab - hotspot DMR (BETA)", "en": "DVTab - DMR hotspot (BETA)" },
+      "desc": {
+        "it": "Il Tab5 al posto del Raspberry con Pi-Star: si collega a BrandMeister via WiFi e usa come modem un Baofeng DM-32 con firmware WaveX (Cable = Hotspot), collegato col cavo USB. Dashboard con nominativo, nome, talkgroup e ultimi ascoltati, talkgroup rapidi, limite di trasmissione, fascia oraria di riposo. Per parlare serve una seconda radio DMR. BETA: non ancora provato con la radio vera, all'inizio la trasmissione e' spenta. Segnalazioni a iu1oscarlimaradio@gmail.com.",
+        "en": "The Tab5 replaces the Raspberry with Pi-Star: it connects to BrandMeister over WiFi and uses a Baofeng DM-32 running WaveX (Cable = Hotspot) as its modem, over the USB cable. Dashboard with callsign, name, talkgroup and last heard, quick talkgroups, transmit limit, daily rest time. A second DMR radio is needed to talk. BETA: not yet tested with the real radio, transmit is off by default. Reports to iu1oscarlimaradio@gmail.com."
+      },
+      "builds": [
+        { "id": "dvtab", "device": "Tab5", "chip": "ESP32-P4",
+          "repo": "PaoloIU1OLR/iu1olr-firmware", "name": "DVTab" }
+      ]
     }
   ]
 }
