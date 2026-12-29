@@ -111,6 +111,18 @@
         { "id": "smartcube", "device": "Tab5", "chip": "ESP32-P4",
           "repo": "PaoloIU1OLR/iu1olr-firmware", "name": "SmartCube Tab5" }
       ]
+    },
+    {
+      "id": "cecremotetab",
+      "title": { "it": "CEC Remote Tab - Radtel RT-950 Pro (BETA)", "en": "CEC Remote Tab - Radtel RT-950 Pro (BETA)" },
+      "desc": {
+        "it": "Comanda e ascolta il Radtel RT-950 Pro dal Tab5 col cavo di programmazione, senza PC: ricevitori V/U, HF e radio FM, S-meter, spettro e waterfall, FT8/FT4 con log ADIF, decoder CW con macro. Sulla radio servono il firmware CEC Dock 1.7 o successivo e l'app CEC Remote di Ian Lee, KD8CEC. Progetto indipendente. BETA: collegamento alla radio provato, trasmissione FT8/FT4 in aria ancora da provare e spenta all'avvio; l'invio CW aspetta un aggiornamento di CEC Remote. Segnalazioni a iu1oscarlimaradio@gmail.com.",
+        "en": "Control and listen to the Radtel RT-950 Pro from the Tab5 over the programming cable, no PC needed: V/U, HF and FM broadcast receivers, S-meter, spectrum and waterfall, FT8/FT4 with ADIF log, CW decoder with macros. The radio needs CEC Dock firmware 1.7 or later and the CEC Remote app by Ian Lee, KD8CEC. Independent project. BETA: the link to the radio is tested, on-air FT8/FT4 transmission is not yet and is off at startup; sending CW waits for a CEC Remote update. Reports to iu1oscarlimaradio@gmail.com."
+      },
+      "builds": [
+        { "id": "cecremotetab", "device": "Tab5", "chip": "ESP32-P4",
+          "repo": "PaoloIU1OLR/iu1olr-firmware", "name": "CEC Remote Tab" }
+      ]
     }
   ]
 }
