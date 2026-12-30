@@ -19,8 +19,7 @@
       },
       "builds": [
         { "id": "olrhome", "device": "Tab5", "chip": "ESP32-P4",
-          "repo": "PaoloIU1OLR/iu1olr-firmware", "name": "OLR OS",
-          "bin_dir": "bin/olrhome", "full_only": true }
+          "repo": "PaoloIU1OLR/OLR-OS-Tab5", "name": "OLR OS", "full_only": true }
       ]
     },
     {
