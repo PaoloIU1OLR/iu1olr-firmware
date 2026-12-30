@@ -11,6 +11,19 @@
   "default_asset_regex": "(?i)(merged|full|m5burner).*\\.bin$",
   "groups": [
     {
+      "id": "olrhome",
+      "title": { "it": "OLR Home - tutte le app sul Tab5 (BETA)", "en": "OLR Home - all the apps on your Tab5 (BETA)" },
+      "desc": {
+        "it": "La schermata iniziale del Tab5: un'icona per ogni firmware IU1OLR, da aprire come un'app. Dal Tab5, via WiFi, installa, aggiorna e rimuove le app di questa pagina; in più note, log unico, file della SD e standby. ATTENZIONE: la prima installazione sostituisce tutto quello che c'è nel Tab5, M5Launcher compreso (la SD non si tocca). Per aggiornare la Home NON scegliere di cancellare la memoria: così le app già installate restano. BETA.",
+        "en": "The Tab5 start screen: one icon for each IU1OLR firmware, opened like an app. Over WiFi, right on the Tab5, it installs, updates and removes the apps on this page; plus notes, a single log, SD card files and standby. WARNING: the first installation replaces everything on the Tab5, M5Launcher included (the SD card is not touched). To update the Home, do NOT choose to erase the memory: the apps already installed will stay. BETA."
+      },
+      "builds": [
+        { "id": "olrhome", "device": "Tab5", "chip": "ESP32-P4",
+          "repo": "PaoloIU1OLR/iu1olr-firmware", "name": "OLR Home",
+          "bin_dir": "bin/olrhome", "full_only": true }
+      ]
+    },
+    {
       "id": "olr-suite",
       "title": { "it": "OLR Ham Suite", "en": "OLR Ham Suite" },
       "desc": {

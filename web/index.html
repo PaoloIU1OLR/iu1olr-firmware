@@ -240,7 +240,7 @@ function render(){
             <td class="ver">${esc(b.version)}</td>
             <td>${esc(b.date)}</td>
             <td>
-              <a class="dl" href="${esc(b.launcher)}" download="${esc(fname(b.launcher))}">⬇ ${esc(t.launcher)} <small>${kb(b.launcher_size)}</small></a>
+              ${b.launcher ? `<a class="dl" href="${esc(b.launcher)}" download="${esc(fname(b.launcher))}">⬇ ${esc(t.launcher)} <small>${kb(b.launcher_size)}</small></a>` : ""}
               <a class="dl" href="${esc(b.full)}" download="${esc(fname(b.full))}">⬇ ${esc(t.full)} <small>${kb(b.full_size)}</small></a>
               <a class="dl" href="${esc(b.release || b.repo)}" target="_blank" rel="noopener">GitHub</a>
             </td>
@@ -250,7 +250,7 @@ function render(){
             <td class="ver">${esc(p.version)}<span class="tag">${esc(t.previous)}</span></td>
             <td>${esc(p.date)}</td>
             <td>
-              <a class="dl" href="${esc(p.launcher)}" download="${esc(fname(p.launcher))}">⬇ ${esc(t.launcher)} <small>${kb(p.launcher_size)}</small></a>
+              ${p.launcher ? `<a class="dl" href="${esc(p.launcher)}" download="${esc(fname(p.launcher))}">⬇ ${esc(t.launcher)} <small>${kb(p.launcher_size)}</small></a>` : ""}
               <a class="dl" href="${esc(p.full)}" download="${esc(fname(p.full))}">⬇ ${esc(t.full)} <small>${kb(p.full_size)}</small></a>
               ${p.manifest ? `<esp-web-install-button manifest="${esc(p.manifest)}" baud-rate="${DATA.site.baud_rate || 921600}"><button slot="activate" class="btn small">⚡ ${esc(t.install_this)}</button></esp-web-install-button>` : ""}
             </td>

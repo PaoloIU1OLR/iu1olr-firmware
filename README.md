@@ -29,6 +29,7 @@ Per ogni dispositivo vengono mostrate l'**ultima versione** e la **precedente**
 (`keep_versions` in `projects.json`, predefinito 2): la precedente ha i suoi download e un suo pulsante Installa.
 
 Se un progetto non ha né Release né `bin/` (o il download fallisce) viene usata la copia in `seed/`.
+Se la copia in `seed/` è più nuova (vedi `seed/versions.json`), viene pubblicata come ultima versione e quella del repository diventa la precedente.
 
 ## Prima installazione (una volta sola)
 

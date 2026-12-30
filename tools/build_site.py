@@ -7,7 +7,8 @@ Per ogni firmware elencato in projects.json:
        - le Release (asset .bin completo, il primo che corrisponde a asset_regex)
        - i file  <nome>_vX.Y_merged.bin  nella cartella bin/ del repository
      e tiene le ultime "keep_versions" (predefinito 2: attuale + precedente);
-  2. se non trova nulla (o il download fallisce) usa la copia in seed/;
+  2. se non trova nulla (o il download fallisce) usa la copia in seed/; se la copia
+     in seed/ e' piu' nuova di quelle del repository, passa davanti a loro;
   3. controlla che sia davvero un'immagine completa per quel chip;
   4. produce due file:
        <id>_<versione>_full.bin      -> immagine completa, offset 0 (web flasher, M5Burner, esptool)
@@ -157,6 +158,14 @@ def from_release(build, default_regex):
     return None
 
 
+def seed_version(build):
+    """Versione della copia in seed/, oppure None se non c'e'."""
+    vp = os.path.join(SEED, "versions.json")
+    if not os.path.exists(vp) or not os.path.exists(os.path.join(SEED, build["id"] + ".bin")):
+        return None
+    return json.load(open(vp)).get(build["id"], {}).get("version")
+
+
 def from_seed(build):
     p = os.path.join(SEED, build["id"] + ".bin")
     if not os.path.exists(p):
@@ -193,9 +202,11 @@ def main():
         manifest_builds = []
         for b in g["builds"]:
             srcs = from_repo(b, default_regex, keep)
-            if not srcs:
+            sv = seed_version(b)
+            if not srcs or (sv and ver_key(sv) > ver_key(srcs[0][1])):   # copia in seed/ piu' nuova: passa davanti
                 one = from_seed(b)
-                srcs = [one] if one else []
+                srcs = ([one] if one else []) + srcs
+                srcs = srcs[:keep]
             if not srcs:
                 log(f"  ! {b['id']}: nessun firmware trovato (né release, né bin/, né seed) - saltato")
                 errors += 1
@@ -213,11 +224,14 @@ def main():
                 d = os.path.join(OUT, "fw", b["id"])
                 os.makedirs(d, exist_ok=True)
                 open(os.path.join(d, base + "_full.bin"), "wb").write(full)
-                open(os.path.join(d, base + "_launcher.bin"), "wb").write(app)
+                if not b.get("full_only"):                        # full_only: va installato intero (ha le sue partizioni)
+                    open(os.path.join(d, base + "_launcher.bin"), "wb").write(app)
                 e = {"version": ver, "date": date, "release": rel_url,
                      "full": f"fw/{b['id']}/{base}_full.bin", "full_size": len(full),
                      "launcher": f"fw/{b['id']}/{base}_launcher.bin", "launcher_size": len(app),
                      "sha256": hashlib.sha256(app).hexdigest()[:16]}
+                if b.get("full_only"):
+                    del e["launcher"], e["launcher_size"]
                 if entries:                                       # versioni precedenti: manifest proprio
                     mp = f"manifests/{b['id']}_{safe(ver)}.json"
                     json.dump({"name": f"{b.get('name', g['title']['en'])} {ver}", "version": ver,
