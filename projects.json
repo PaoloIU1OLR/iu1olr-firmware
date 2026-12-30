@@ -14,8 +14,8 @@
       "id": "olrhome",
       "title": { "it": "OLR OS - tutte le app sul Tab5 (BETA)", "en": "OLR OS - all the apps on your Tab5 (BETA)" },
       "desc": {
-        "it": "La schermata iniziale del Tab5 (prima si chiamava OLR Home): un'icona per ogni firmware IU1OLR, da aprire come un'app. Dal Tab5, via WiFi, installa, aggiorna e rimuove le app di questa pagina; in più note, log unico, file della SD e standby. ATTENZIONE: la prima installazione sostituisce tutto quello che c'è nel Tab5, M5Launcher compreso (la SD non si tocca). Per aggiornarlo NON scegliere di cancellare la memoria: così le app già installate restano. BETA.",
-        "en": "The Tab5 start screen (formerly OLR Home): one icon for each IU1OLR firmware, opened like an app. Over WiFi, right on the Tab5, it installs, updates and removes the apps on this page; plus notes, a single log, SD card files and standby. WARNING: the first installation replaces everything on the Tab5, M5Launcher included (the SD card is not touched). To update it, do NOT choose to erase the memory: the apps already installed will stay. BETA."
+        "it": "La schermata iniziale del Tab5 (prima si chiamava OLR Home): un'icona per ogni firmware IU1OLR, da aprire come un'app. Dal Tab5, via WiFi, installa, aggiorna e rimuove le app di questa pagina; in più note, log unico con correzione dei QSO, file della SD e standby. ATTENZIONE: la prima installazione sostituisce tutto quello che c'è nel Tab5, M5Launcher compreso (la SD non si tocca). Per aggiornarlo NON scegliere di cancellare la memoria: così le app già installate restano. BETA.",
+        "en": "The Tab5 start screen (formerly OLR Home): one icon for each IU1OLR firmware, opened like an app. Over WiFi, right on the Tab5, it installs, updates and removes the apps on this page; plus notes, a single log where QSOs can be edited, SD card files and standby. WARNING: the first installation replaces everything on the Tab5, M5Launcher included (the SD card is not touched). To update it, do NOT choose to erase the memory: the apps already installed will stay. BETA."
       },
       "builds": [
         { "id": "olrhome", "device": "Tab5", "chip": "ESP32-P4",
