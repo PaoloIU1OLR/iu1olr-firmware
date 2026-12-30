@@ -2,127 +2,643 @@
   "olrhome": {
     "icon": "icons/olrhome.png",
     "cover": "olrhome/cover.webp",
-    "lead": { "it": "Un'icona per ogni app IU1OLR: le installi, le aggiorni e le apri direttamente dal Tab5, via WiFi.",
-              "en": "One icon for each IU1OLR app: install, update and open them right on the Tab5, over WiFi." },
-    "warn": { "it": "La prima installazione sostituisce tutto quello che c'è nel Tab5, M5Launcher compreso (la SD non si tocca). Per aggiornare, NON scegliere di cancellare la memoria: le app già installate restano.",
-              "en": "The first installation replaces everything on the Tab5, M5Launcher included (the SD card is not touched). When updating, do NOT choose to erase the memory: the apps already installed will stay." },
+    "lead": {
+      "it": "Un'icona per ogni app IU1OLR: le installi, le aggiorni e le apri direttamente dal Tab5, via WiFi.",
+      "en": "One icon for each IU1OLR app: install, update and open them right on the Tab5, over WiFi."
+    },
+    "warn": {
+      "it": "La prima installazione sostituisce tutto quello che c'è nel Tab5, M5Launcher compreso (la SD non si tocca). Per aggiornare, NON scegliere di cancellare la memoria: le app già installate restano.",
+      "en": "The first installation replaces everything on the Tab5, M5Launcher included (the SD card is not touched). When updating, do NOT choose to erase the memory: the apps already installed will stay."
+    },
     "shots": [
-      { "src": "olrhome/home.webp", "cap": { "it": "La schermata iniziale", "en": "The home screen" } },
-      { "src": "olrhome/store.webp", "cap": { "it": "Le app da installare e aggiornare via WiFi", "en": "Apps to install and update over WiFi" } },
-      { "src": "olrhome/app.webp", "cap": { "it": "La scheda di un'app", "en": "An app's page" } },
-      { "src": "olrhome/log.webp", "cap": { "it": "Log unico dei QSO di tutte le app", "en": "A single QSO log for all the apps" } },
-      { "src": "olrhome/new_qso.webp", "cap": { "it": "Inserimento di un QSO", "en": "Entering a QSO" } },
-      { "src": "olrhome/files.webp", "cap": { "it": "I file della SD", "en": "SD card files" } },
-      { "src": "olrhome/clock.webp", "cap": { "it": "Orologio in standby, ora locale e UTC", "en": "Standby clock, local time and UTC" } },
-      { "src": "olrhome/portrait.webp", "cap": { "it": "Anche in verticale", "en": "Portrait too" } }
+      {
+        "src": "olrhome/home.webp",
+        "cap": {
+          "it": "La schermata iniziale",
+          "en": "The home screen"
+        }
+      },
+      {
+        "src": "olrhome/store.webp",
+        "cap": {
+          "it": "Le app da installare e aggiornare via WiFi",
+          "en": "Apps to install and update over WiFi"
+        }
+      },
+      {
+        "src": "olrhome/app.webp",
+        "cap": {
+          "it": "La scheda di un'app",
+          "en": "An app's page"
+        }
+      },
+      {
+        "src": "olrhome/log.webp",
+        "cap": {
+          "it": "Log unico dei QSO di tutte le app",
+          "en": "A single QSO log for all the apps"
+        }
+      },
+      {
+        "src": "olrhome/new_qso.webp",
+        "cap": {
+          "it": "Inserimento di un QSO",
+          "en": "Entering a QSO"
+        }
+      },
+      {
+        "src": "olrhome/files.webp",
+        "cap": {
+          "it": "I file della SD",
+          "en": "SD card files"
+        }
+      },
+      {
+        "src": "olrhome/clock.webp",
+        "cap": {
+          "it": "Orologio in standby, ora locale e UTC",
+          "en": "Standby clock, local time and UTC"
+        }
+      },
+      {
+        "src": "olrhome/portrait.webp",
+        "cap": {
+          "it": "Anche in verticale",
+          "en": "Portrait too"
+        }
+      }
     ]
   },
   "olr-suite": {
     "icon": "icons/olr-suite.png",
-    "lead": { "it": "Log QRP, CW, cluster, POTA/SOTA, satelliti e controllo radio in un solo firmware.",
-              "en": "QRP log, CW, cluster, POTA/SOTA, satellites and radio control in a single firmware." },
-    "tiles": { "it": ["Log QRP", "CW Trainer", "CW Assist", "DX Cluster", "POTA / SOTA", "Satelliti", "IC-705", "QMX"],
-               "en": ["QRP log", "CW Trainer", "CW Assist", "DX Cluster", "POTA / SOTA", "Satellites", "IC-705", "QMX"] },
+    "lead": {
+      "it": "Log QRP, CW, cluster, POTA/SOTA, satelliti e controllo radio in un solo firmware.",
+      "en": "QRP log, CW, cluster, POTA/SOTA, satellites and radio control in a single firmware."
+    },
     "videos": [
-      { "url": "https://youtu.be/znwqM6CqEFM", "title": { "it": "Accordo automatico della loop con Tab5 e IC-705", "en": "Loop autotune with Tab5 and IC-705 (in Italian)" } },
-      { "url": "https://youtu.be/mSuMPE7Tlng", "title": { "it": "Smart CW: decodifica avanzata con IC-705 e Tab5", "en": "Smart CW: advanced decoding with IC-705 and Tab5 (in Italian)" } }
-    ]
+      {
+        "url": "https://youtu.be/znwqM6CqEFM",
+        "title": {
+          "it": "Accordo automatico della loop con Tab5 e IC-705",
+          "en": "Loop autotune with Tab5 and IC-705 (in Italian)"
+        }
+      },
+      {
+        "url": "https://youtu.be/mSuMPE7Tlng",
+        "title": {
+          "it": "Smart CW: decodifica avanzata con IC-705 e Tab5",
+          "en": "Smart CW: advanced decoding with IC-705 and Tab5 (in Italian)"
+        }
+      }
+    ],
+    "shots": [
+      {
+        "src": {
+          "it": "olr-suite/home_it.webp",
+          "en": "olr-suite/home_en.webp"
+        },
+        "cap": {
+          "it": "Tab5: la Home, un riquadro per funzione",
+          "en": "Tab5: the Home, one tile per function"
+        }
+      },
+      {
+        "src": {
+          "it": "olr-suite/waterfall_it.webp",
+          "en": "olr-suite/waterfall_en.webp"
+        },
+        "cap": {
+          "it": "Tab5: waterfall dell'IC-705 con gli spot del cluster",
+          "en": "Tab5: IC-705 waterfall with cluster spots"
+        }
+      },
+      {
+        "src": {
+          "it": "olr-suite/cwassist_it.webp",
+          "en": "olr-suite/cwassist_en.webp"
+        },
+        "cap": {
+          "it": "Tab5: CW Assist decodifica e propone la risposta",
+          "en": "Tab5: CW Assist decodes and suggests the reply"
+        }
+      },
+      {
+        "src": {
+          "it": "olr-suite/log_it.webp",
+          "en": "olr-suite/log_en.webp"
+        },
+        "cap": {
+          "it": "Tab5: il log di un'attivazione POTA",
+          "en": "Tab5: the log of a POTA activation"
+        }
+      },
+      {
+        "src": {
+          "it": "olr-suite/cluster_it.webp",
+          "en": "olr-suite/cluster_en.webp"
+        },
+        "cap": {
+          "it": "Tab5: DX Cluster e spot POTA/SOTA",
+          "en": "Tab5: DX Cluster and POTA/SOTA spots"
+        }
+      },
+      {
+        "src": {
+          "it": "olr-suite/sat_it.webp",
+          "en": "olr-suite/sat_en.webp"
+        },
+        "cap": {
+          "it": "Tab5: passaggio di un satellite, con Doppler",
+          "en": "Tab5: a satellite pass, with Doppler"
+        }
+      },
+      {
+        "src": {
+          "it": "olr-suite/radar_it.webp",
+          "en": "olr-suite/radar_en.webp"
+        },
+        "cap": {
+          "it": "Tab5: radar e prossimi passaggi",
+          "en": "Tab5: radar and upcoming passes"
+        }
+      },
+      {
+        "src": {
+          "it": "olr-suite/loop_it.webp",
+          "en": "olr-suite/loop_en.webp"
+        },
+        "cap": {
+          "it": "Tab5: comando della loop magnetica",
+          "en": "Tab5: magnetic loop control"
+        }
+      },
+      {
+        "src": {
+          "it": "olr-suite/card_log_it.webp",
+          "en": "olr-suite/card_log_en.webp"
+        },
+        "cap": {
+          "it": "Cardputer ADV: il log",
+          "en": "Cardputer ADV: the log"
+        }
+      },
+      {
+        "src": {
+          "it": "olr-suite/card_cw_it.webp",
+          "en": "olr-suite/card_cw_en.webp"
+        },
+        "cap": {
+          "it": "Cardputer ADV: CW Assist",
+          "en": "Cardputer ADV: CW Assist"
+        }
+      },
+      {
+        "src": {
+          "it": "olr-suite/card_sat_it.webp",
+          "en": "olr-suite/card_sat_en.webp"
+        },
+        "cap": {
+          "it": "Cardputer ADV: inseguimento satellite",
+          "en": "Cardputer ADV: satellite tracking"
+        }
+      }
+    ],
+    "cover": {
+      "it": "olr-suite/home_it.webp",
+      "en": "olr-suite/home_en.webp"
+    }
   },
   "nanovna": {
     "icon": "icons/nanovna.png",
     "cover": "nanovna/cover.webp",
-    "lead": { "it": "Misuri l'antenna e leggi SWR e Smith sul telefono, dal punto in cui stai lavorando.",
-              "en": "Measure the antenna and read SWR and Smith chart on your phone, right where you are working." },
-    "needs": { "it": "NanoVNA-H collegato via USB", "en": "NanoVNA-H connected over USB" },
+    "lead": {
+      "it": "Misuri l'antenna e leggi SWR e Smith sul telefono, dal punto in cui stai lavorando.",
+      "en": "Measure the antenna and read SWR and Smith chart on your phone, right where you are working."
+    },
+    "needs": {
+      "it": "NanoVNA-H collegato via USB",
+      "en": "NanoVNA-H connected over USB"
+    },
     "shots": [
-      { "src": "nanovna/foto.webp", "cap": { "it": "nanoAdv: Cardputer ADV e NanoVNA-H collegati", "en": "nanoAdv: Cardputer ADV and NanoVNA-H connected" } },
-      { "src": "nanovna/schermo.webp", "cap": { "it": "Sul Cardputer: rete WiFi e indirizzo della pagina", "en": "On the Cardputer: WiFi network and page address" } },
-      { "src": "nanovna/web_comandi.webp", "cap": { "it": "La pagina web dal telefono: misure e bande", "en": "The web page on a phone: readings and bands" } },
-      { "src": "nanovna/web_swr.webp", "cap": { "it": "La pagina web dal telefono: grafico SWR", "en": "The web page on a phone: SWR plot" } },
-      { "src": "nanovna/tab.webp", "cap": { "it": "nanoTab, la versione per Tab5", "en": "nanoTab, the Tab5 version" } }
+      {
+        "src": "nanovna/foto.webp",
+        "cap": {
+          "it": "nanoAdv: Cardputer ADV e NanoVNA-H collegati",
+          "en": "nanoAdv: Cardputer ADV and NanoVNA-H connected"
+        }
+      },
+      {
+        "src": "nanovna/schermo.webp",
+        "cap": {
+          "it": "Sul Cardputer: rete WiFi e indirizzo della pagina",
+          "en": "On the Cardputer: WiFi network and page address"
+        }
+      },
+      {
+        "src": "nanovna/web_comandi.webp",
+        "cap": {
+          "it": "La pagina web dal telefono: misure e bande",
+          "en": "The web page on a phone: readings and bands"
+        }
+      },
+      {
+        "src": "nanovna/web_swr.webp",
+        "cap": {
+          "it": "La pagina web dal telefono: grafico SWR",
+          "en": "The web page on a phone: SWR plot"
+        }
+      },
+      {
+        "src": "nanovna/tab.webp",
+        "cap": {
+          "it": "nanoTab, la versione per Tab5",
+          "en": "nanoTab, the Tab5 version"
+        }
+      }
     ]
   },
   "tabsdr": {
     "icon": "icons/tabsdr.png",
     "cover": "tabsdr/cover.webp",
-    "lead": { "it": "Ascolti le HF senza antenna, dai web-SDR pubblici, con spettro, waterfall e decoder CW.",
-              "en": "Listen to HF without an antenna, through public web-SDRs, with spectrum, waterfall and CW decoder." },
-    "needs": { "it": "connessione WiFi a internet", "en": "WiFi internet connection" }
+    "lead": {
+      "it": "Ascolti le HF senza antenna, dai web-SDR pubblici, con spettro, waterfall e decoder CW.",
+      "en": "Listen to HF without an antenna, through public web-SDRs, with spectrum, waterfall and CW decoder."
+    },
+    "needs": {
+      "it": "connessione WiFi a internet",
+      "en": "WiFi internet connection"
+    },
+    "shots": [
+      {
+        "src": {
+          "it": "tabsdr/ssb_it.webp",
+          "en": "tabsdr/ssb_en.webp"
+        },
+        "cap": {
+          "it": "Ricezione in SSB: spettro e waterfall",
+          "en": "SSB reception: spectrum and waterfall"
+        }
+      },
+      {
+        "src": {
+          "it": "tabsdr/cw_it.webp",
+          "en": "tabsdr/cw_en.webp"
+        },
+        "cap": {
+          "it": "Il decoder CW integrato",
+          "en": "The built-in CW decoder"
+        }
+      },
+      {
+        "src": {
+          "it": "tabsdr/list_it.webp",
+          "en": "tabsdr/list_en.webp"
+        },
+        "cap": {
+          "it": "L'elenco dei ricevitori, dal più vicino",
+          "en": "The receiver list, nearest first"
+        }
+      }
+    ]
   },
   "ft891": {
     "icon": "icons/ft891.svg",
-    "coverPair": ["ft891/bands.webp", "ft891/menu.webp"],
-    "lead": { "it": "Lo Yaesu FT-891 sul telefono: frequenza, bande, modi, misure e tutto il menu della radio.",
-              "en": "The Yaesu FT-891 on your phone: frequency, bands, modes, meters and the full radio menu." },
-    "needs": { "it": "Yaesu FT-891 collegato via USB", "en": "Yaesu FT-891 connected over USB" },
+    "coverPair": [
+      "ft891/bands.webp",
+      "ft891/menu.webp"
+    ],
+    "lead": {
+      "it": "Lo Yaesu FT-891 sul telefono: frequenza, bande, modi, misure e tutto il menu della radio.",
+      "en": "The Yaesu FT-891 on your phone: frequency, bands, modes, meters and the full radio menu."
+    },
+    "needs": {
+      "it": "Yaesu FT-891 collegato via USB",
+      "en": "Yaesu FT-891 connected over USB"
+    },
     "shots": [
-      { "src": "ft891/bands.webp", "cap": { "it": "Bande e modi dal telefono", "en": "Bands and modes on the phone" } },
-      { "src": "ft891/menu.webp", "cap": { "it": "Il menu della radio, con profili salvabili", "en": "The radio menu, with savable profiles" } },
-      { "src": "ft891/cardputer.webp", "cap": { "it": "Prova del collegamento CAT sul Cardputer", "en": "CAT link test on the Cardputer" } }
+      {
+        "src": "ft891/bands.webp",
+        "cap": {
+          "it": "Bande e modi dal telefono",
+          "en": "Bands and modes on the phone"
+        }
+      },
+      {
+        "src": "ft891/menu.webp",
+        "cap": {
+          "it": "Il menu della radio, con profili salvabili",
+          "en": "The radio menu, with savable profiles"
+        }
+      },
+      {
+        "src": "ft891/cardputer.webp",
+        "cap": {
+          "it": "Prova del collegamento CAT sul Cardputer",
+          "en": "CAT link test on the Cardputer"
+        }
+      }
     ]
   },
   "yaesu": {
     "icon": "icons/yaesu.png",
     "cover": "yaesu/cover.webp",
-    "lead": { "it": "Comandi via WiFi FT-891, FT-991/A, FTDX10, FTDX101 e FT-710. Sul Tab5 anche dallo schermo touch.",
-              "en": "Control FT-891, FT-991/A, FTDX10, FTDX101 and FT-710 over WiFi. On the Tab5, from the touch screen too." },
-    "needs": { "it": "una di queste radio Yaesu e un cavo USB", "en": "one of these Yaesu radios and a USB cable" },
+    "lead": {
+      "it": "Comandi via WiFi FT-891, FT-991/A, FTDX10, FTDX101 e FT-710. Sul Tab5 anche dallo schermo touch.",
+      "en": "Control FT-891, FT-991/A, FTDX10, FTDX101 and FT-710 over WiFi. On the Tab5, from the touch screen too."
+    },
+    "needs": {
+      "it": "una di queste radio Yaesu e un cavo USB",
+      "en": "one of these Yaesu radios and a USB cable"
+    },
     "shots": [
-      { "src": "yaesu/cover.webp", "cap": { "it": "YaesuAdv per Cardputer ADV", "en": "YaesuAdv for Cardputer ADV" } },
-      { "src": "yaesu/tab.webp", "cap": { "it": "YaesuTab per Tab5", "en": "YaesuTab for Tab5" } }
+      {
+        "src": {
+          "it": "yaesu/radio_it.webp",
+          "en": "yaesu/radio_en.webp"
+        },
+        "cap": {
+          "it": "YaesuTab: la radio sullo schermo del Tab5",
+          "en": "YaesuTab: the radio on the Tab5 screen"
+        }
+      },
+      {
+        "src": {
+          "it": "yaesu/livelli_it.webp",
+          "en": "yaesu/livelli_en.webp"
+        },
+        "cap": {
+          "it": "YaesuTab: livelli e DSP",
+          "en": "YaesuTab: levels and DSP"
+        }
+      },
+      {
+        "src": {
+          "it": "yaesu/menu_it.webp",
+          "en": "yaesu/menu_en.webp"
+        },
+        "cap": {
+          "it": "YaesuTab: il menu della radio, spiegato",
+          "en": "YaesuTab: the radio menu, explained"
+        }
+      },
+      {
+        "src": {
+          "it": "yaesu/web_it.webp",
+          "en": "yaesu/web_en.webp"
+        },
+        "cap": {
+          "it": "YaesuAdv: la pagina web sul telefono",
+          "en": "YaesuAdv: the web page on a phone"
+        }
+      },
+      {
+        "src": {
+          "it": "yaesu/web_livelli_it.webp",
+          "en": "yaesu/web_livelli_en.webp"
+        },
+        "cap": {
+          "it": "YaesuAdv: i livelli dal telefono",
+          "en": "YaesuAdv: levels on the phone"
+        }
+      },
+      {
+        "src": "yaesu/cover.webp",
+        "cap": {
+          "it": "YaesuAdv per Cardputer ADV",
+          "en": "YaesuAdv for Cardputer ADV"
+        }
+      },
+      {
+        "src": "yaesu/tab.webp",
+        "cap": {
+          "it": "YaesuTab per Tab5",
+          "en": "YaesuTab for Tab5"
+        }
+      }
     ]
   },
   "cwsense": {
     "icon": "icons/cwsense.png",
     "cover": "cwsense/cover.webp",
-    "lead": { "it": "Appoggi il Tab5 vicino alla radio: ascolta il CW, lo decodifica e segue il QSO.",
-              "en": "Place the Tab5 near the radio: it listens to CW, decodes it and follows the QSO." }
+    "lead": {
+      "it": "Appoggi il Tab5 vicino alla radio: ascolta il CW, lo decodifica e segue il QSO.",
+      "en": "Place the Tab5 near the radio: it listens to CW, decodes it and follows the QSO."
+    },
+    "shots": [
+      {
+        "src": {
+          "it": "cwsense/qso_it.webp",
+          "en": "cwsense/qso_en.webp"
+        },
+        "cap": {
+          "it": "Il QSO in chat, una stazione per lato",
+          "en": "The QSO as a chat, one station per side"
+        }
+      },
+      {
+        "src": {
+          "it": "cwsense/inizio_it.webp",
+          "en": "cwsense/inizio_en.webp"
+        },
+        "cap": {
+          "it": "Nominativi, nomi e rapporti dedotti dal testo",
+          "en": "Callsigns, names and reports deduced from the text"
+        }
+      }
+    ]
   },
   "dvtab": {
     "icon": "icons/dvtab.png",
     "cover": "dvtab/cover.webp",
-    "lead": { "it": "Un hotspot BrandMeister senza Raspberry: fanno tutto il Tab5 e un Baofeng DM-32.",
-              "en": "A BrandMeister hotspot without a Raspberry: just the Tab5 and a Baofeng DM-32." },
-    "needs": { "it": "Baofeng DM-32 con firmware WaveX, cavo USB e una seconda radio DMR per parlare", "en": "Baofeng DM-32 running WaveX, USB cable and a second DMR radio to talk" },
+    "lead": {
+      "it": "Un hotspot BrandMeister senza Raspberry: fanno tutto il Tab5 e un Baofeng DM-32.",
+      "en": "A BrandMeister hotspot without a Raspberry: just the Tab5 and a Baofeng DM-32."
+    },
+    "needs": {
+      "it": "Baofeng DM-32 con firmware WaveX, cavo USB e una seconda radio DMR per parlare",
+      "en": "Baofeng DM-32 running WaveX, USB cable and a second DMR radio to talk"
+    },
     "shots": [
-      { "src": "dvtab/dashboard.webp", "cap": { "it": "La dashboard", "en": "The dashboard" } },
-      { "src": "dvtab/last_heard.webp", "cap": { "it": "Ultimi ascoltati", "en": "Last heard" } },
-      { "src": "dvtab/talkgroups.webp", "cap": { "it": "Talkgroup rapidi", "en": "Quick talkgroups" } },
-      { "src": "dvtab/setup_radio.webp", "cap": { "it": "Impostazioni della radio", "en": "Radio settings" } },
-      { "src": "dvtab/setup_rest_time.webp", "cap": { "it": "Schermo e fascia di riposo", "en": "Screen and rest time" } },
-      { "src": "dvtab/dashboard_portrait.webp", "cap": { "it": "La dashboard in verticale", "en": "The dashboard in portrait" } }
+      {
+        "src": "dvtab/dashboard.webp",
+        "cap": {
+          "it": "La dashboard",
+          "en": "The dashboard"
+        }
+      },
+      {
+        "src": "dvtab/last_heard.webp",
+        "cap": {
+          "it": "Ultimi ascoltati",
+          "en": "Last heard"
+        }
+      },
+      {
+        "src": "dvtab/talkgroups.webp",
+        "cap": {
+          "it": "Talkgroup rapidi",
+          "en": "Quick talkgroups"
+        }
+      },
+      {
+        "src": "dvtab/setup_radio.webp",
+        "cap": {
+          "it": "Impostazioni della radio",
+          "en": "Radio settings"
+        }
+      },
+      {
+        "src": "dvtab/setup_rest_time.webp",
+        "cap": {
+          "it": "Schermo e fascia di riposo",
+          "en": "Screen and rest time"
+        }
+      },
+      {
+        "src": "dvtab/dashboard_portrait.webp",
+        "cap": {
+          "it": "La dashboard in verticale",
+          "en": "The dashboard in portrait"
+        }
+      }
     ]
   },
   "smartcube": {
     "icon": "icons/smartcube.png",
     "cover": "smartcube/cover.webp",
-    "lead": { "it": "Il cubo Bluetooth parla col Tab5: cronometro automatico, lezioni e allenamento sul tuo cubo.",
-              "en": "Your Bluetooth cube talks to the Tab5: automatic timer, lessons and practice on your own cube." },
-    "needs": { "it": "uno smart cube Bluetooth, ma si usa anche senza", "en": "a Bluetooth smart cube, but it also works without one" },
+    "lead": {
+      "it": "Il cubo Bluetooth parla col Tab5: cronometro automatico, lezioni e allenamento sul tuo cubo.",
+      "en": "Your Bluetooth cube talks to the Tab5: automatic timer, lessons and practice on your own cube."
+    },
+    "needs": {
+      "it": "uno smart cube Bluetooth, ma si usa anche senza",
+      "en": "a Bluetooth smart cube, but it also works without one"
+    },
     "shots": [
-      { "src": "smartcube/home.webp", "cap": { "it": "Il menu", "en": "The menu" } },
-      { "src": "smartcube/timer_scramble.webp", "cap": { "it": "Lo scramble seguito mossa per mossa", "en": "The scramble, followed move by move" } },
-      { "src": "smartcube/timer_done.webp", "cap": { "it": "Il tempo, diviso per fasi", "en": "The time, split into phases" } },
-      { "src": "smartcube/layers.webp", "cap": { "it": "Lezioni: metodo a strati", "en": "Lessons: layer by layer" } },
-      { "src": "smartcube/cfop_oll.webp", "cap": { "it": "Lezioni: CFOP", "en": "Lessons: CFOP" } },
-      { "src": "smartcube/cases.webp", "cap": { "it": "I 57 casi OLL e i 21 PLL", "en": "The 57 OLL and 21 PLL cases" } },
-      { "src": "smartcube/stats.webp", "cap": { "it": "Tempi e medie", "en": "Times and averages" } },
-      { "src": "smartcube/connect_check.webp", "cap": { "it": "Collegamento guidato del cubo", "en": "Guided cube connection" } }
+      {
+        "src": "smartcube/home.webp",
+        "cap": {
+          "it": "Il menu",
+          "en": "The menu"
+        }
+      },
+      {
+        "src": "smartcube/timer_scramble.webp",
+        "cap": {
+          "it": "Lo scramble seguito mossa per mossa",
+          "en": "The scramble, followed move by move"
+        }
+      },
+      {
+        "src": "smartcube/timer_done.webp",
+        "cap": {
+          "it": "Il tempo, diviso per fasi",
+          "en": "The time, split into phases"
+        }
+      },
+      {
+        "src": "smartcube/layers.webp",
+        "cap": {
+          "it": "Lezioni: metodo a strati",
+          "en": "Lessons: layer by layer"
+        }
+      },
+      {
+        "src": "smartcube/cfop_oll.webp",
+        "cap": {
+          "it": "Lezioni: CFOP",
+          "en": "Lessons: CFOP"
+        }
+      },
+      {
+        "src": "smartcube/cases.webp",
+        "cap": {
+          "it": "I 57 casi OLL e i 21 PLL",
+          "en": "The 57 OLL and 21 PLL cases"
+        }
+      },
+      {
+        "src": "smartcube/stats.webp",
+        "cap": {
+          "it": "Tempi e medie",
+          "en": "Times and averages"
+        }
+      },
+      {
+        "src": "smartcube/connect_check.webp",
+        "cap": {
+          "it": "Collegamento guidato del cubo",
+          "en": "Guided cube connection"
+        }
+      }
     ]
   },
   "cecremotetab": {
     "icon": "icons/cecremotetab.png",
     "cover": "cecremotetab/cover.webp",
-    "lead": { "it": "Il Radtel RT-950 Pro sul grande schermo del Tab5: ricevitori, waterfall, FT8/FT4 e CW, senza PC.",
-              "en": "The Radtel RT-950 Pro on the Tab5's big screen: receivers, waterfall, FT8/FT4 and CW, no PC." },
-    "needs": { "it": "RT-950 Pro con CEC Dock 1.7 o successivo, app CEC Remote e cavo di programmazione", "en": "RT-950 Pro with CEC Dock 1.7 or later, the CEC Remote app and the programming cable" },
+    "lead": {
+      "it": "Il Radtel RT-950 Pro sul grande schermo del Tab5: ricevitori, waterfall, FT8/FT4 e CW, senza PC.",
+      "en": "The Radtel RT-950 Pro on the Tab5's big screen: receivers, waterfall, FT8/FT4 and CW, no PC."
+    },
+    "needs": {
+      "it": "RT-950 Pro con CEC Dock 1.7 o successivo, app CEC Remote e cavo di programmazione",
+      "en": "RT-950 Pro with CEC Dock 1.7 or later, the CEC Remote app and the programming cable"
+    },
     "shots": [
-      { "src": { "it": "cecremotetab/schermata.webp", "en": "cecremotetab/schermata_en.webp" }, "cap": { "it": "Ricetrasmettitore V/U con waterfall", "en": "V/U transceiver with waterfall" } },
-      { "src": { "it": "cecremotetab/hf_it.webp", "en": "cecremotetab/hf_en.webp" }, "cap": { "it": "Ricevitore HF", "en": "HF receiver" } },
-      { "src": { "it": "cecremotetab/ft8_it.webp", "en": "cecremotetab/ft8_en.webp" }, "cap": { "it": "FT8 / FT4", "en": "FT8 / FT4" } },
-      { "src": { "it": "cecremotetab/cw_it.webp", "en": "cecremotetab/cw_en.webp" }, "cap": { "it": "Decoder CW con macro", "en": "CW decoder with macros" } },
-      { "src": "cecremotetab/collegamento.webp", "cap": { "it": "Il collegamento: un solo cavo", "en": "The connection: a single cable" } },
-      { "src": "cecremotetab/verticale.webp", "cap": { "it": "Le schermate in verticale", "en": "The screens in portrait" } }
+      {
+        "src": {
+          "it": "cecremotetab/schermata.webp",
+          "en": "cecremotetab/schermata_en.webp"
+        },
+        "cap": {
+          "it": "Ricetrasmettitore V/U con waterfall",
+          "en": "V/U transceiver with waterfall"
+        }
+      },
+      {
+        "src": {
+          "it": "cecremotetab/hf_it.webp",
+          "en": "cecremotetab/hf_en.webp"
+        },
+        "cap": {
+          "it": "Ricevitore HF",
+          "en": "HF receiver"
+        }
+      },
+      {
+        "src": {
+          "it": "cecremotetab/ft8_it.webp",
+          "en": "cecremotetab/ft8_en.webp"
+        },
+        "cap": {
+          "it": "FT8 / FT4",
+          "en": "FT8 / FT4"
+        }
+      },
+      {
+        "src": {
+          "it": "cecremotetab/cw_it.webp",
+          "en": "cecremotetab/cw_en.webp"
+        },
+        "cap": {
+          "it": "Decoder CW con macro",
+          "en": "CW decoder with macros"
+        }
+      },
+      {
+        "src": "cecremotetab/collegamento.webp",
+        "cap": {
+          "it": "Il collegamento: un solo cavo",
+          "en": "The connection: a single cable"
+        }
+      },
+      {
+        "src": "cecremotetab/verticale.webp",
+        "cap": {
+          "it": "Le schermate in verticale",
+          "en": "The screens in portrait"
+        }
+      }
     ]
   }
 }
