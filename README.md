@@ -65,6 +65,16 @@ Il flasher si aggiorna da solo **entro la notte**. Per averlo subito:
 Tutto è in `projects.json`: gruppi (un pulsante "Installa" ciascuno), dispositivi, chip, repository, testi IT/EN.
 Per un nuovo progetto aggiungi un blocco in `builds` con `id`, `device`, `chip` (`ESP32-S3` o `ESP32-P4`) e `repo`.
 
+## Immagini e testi brevi delle schede
+
+Stanno in `web/media.json`, una voce per ogni gruppo di `projects.json` (stesso `id`); i file sono in `web/img/`.
+
+- `icon` icona, `cover` immagine grande, `shots` le schermate (`src` + didascalia `cap` IT/EN)
+- `lead` frase breve, `needs` cosa serve, `warn` avviso sopra il pulsante Installa, `videos` link YouTube
+- `src` puo' essere un solo file oppure `{ "it": "...", "en": "..." }` se la schermata cambia con la lingua
+
+Tutto e' facoltativo: un gruppo senza voce in `media.json` si vede come prima, senza immagini.
+
 ## Repository privati
 
 Se un giorno un progetto diventa privato, crea un token *fine-grained* con permesso **Contents: Read**

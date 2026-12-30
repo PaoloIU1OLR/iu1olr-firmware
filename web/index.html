@@ -6,6 +6,13 @@
 <title>IU1OLR Firmware – Web Flasher</title>
 <meta name="description" content="Install IU1OLR amateur radio firmware for M5Stack Cardputer ADV and Tab5 from your browser, or download the .bin for M5Launcher.">
 <script type="module" src="https://unpkg.com/tasmota-esp-web-tools@12.3.3/dist/web/install-button.js?module"></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="IU1OLR Firmware – Web Flasher">
+<meta property="og:description" content="Amateur radio firmware for M5Stack Cardputer ADV and Tab5: install from the browser or download the .bin.">
+<meta property="og:url" content="https://paoloiu1olr.github.io/iu1olr-firmware/">
+<meta property="og:image" content="https://paoloiu1olr.github.io/iu1olr-firmware/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icons/olr-suite.png">
 <style>
   :root{
     --bg:#0d1117; --panel:#151b23; --panel2:#1b2330; --line:#2a3443;
@@ -17,28 +24,72 @@
        font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   a{color:var(--link)}
   .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#121a26,#0d1117)}
-  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 0 22px}
-  .brand{display:flex;align-items:center;gap:14px}
-  .logo{width:46px;height:46px;border-radius:10px;background:var(--accent);color:#111;
-        display:grid;place-items:center;font-weight:800;font-family:ui-monospace,Consolas,monospace}
-  h1{margin:0;font-size:1.55rem;letter-spacing:.2px}
-  .sub{margin:2px 0 0;color:var(--muted);font-size:.95rem}
-  .lang button{background:var(--panel2);color:var(--muted);border:1px solid var(--line);
-        padding:6px 11px;cursor:pointer;font-weight:600}
+  header{background:#181818;border-bottom:1px solid var(--line);overflow:hidden}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px;align-items:center;position:relative;min-height:380px}
+  .intro{padding:34px 0}
+  .call{margin:0 0 10px;color:var(--accent);font:700 1rem ui-monospace,Consolas,monospace}
+  h1{margin:0;font-size:clamp(2rem,5vw,3rem);line-height:1.08;letter-spacing:-.5px;text-wrap:balance}
+  .sub{margin:12px 0 0;color:#c3c7cc;font-size:1.08rem;max-width:34em}
+  .art{display:block;width:100%;height:auto}
+  .dock{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .dock a{display:block;border-radius:14px;line-height:0;transition:transform .15s}
+  .dock a:hover{transform:translateY(-3px)}
+  .dock img{width:47px;height:47px}
+  .lang{position:absolute;top:18px;right:0;z-index:2}
+  .lang button{background:var(--panel2);color:#c3c7cc;border:1px solid var(--line);
+        padding:9px 13px;cursor:pointer;font-weight:600}
   .lang button:first-child{border-radius:8px 0 0 8px}
   .lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
   .lang button.on{background:var(--accent);color:#111;border-color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .notice{margin:20px 0 0;padding:12px 16px;border-radius:10px;background:#2b2111;border:1px solid #5a4318;
           color:#ffd79a;display:none}
   .filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 6px}
   .chip{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;
         padding:7px 14px;cursor:pointer;font-size:.92rem}
   .chip.on{border-color:var(--accent);color:var(--accent)}
-  main .grid{display:grid;gap:18px;margin:16px 0 40px}
+  main .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:16px 0 40px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
   .card h2{margin:0 0 4px;font-size:1.3rem}
+  .card{scroll-margin-top:16px}
   .card p.desc{margin:0 0 14px;color:var(--muted)}
+  .head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px;align-items:start}
+  .head>*{min-width:0}
+  .name{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .name img{width:52px;height:52px;flex:none}
+  .name h2{margin:0;line-height:1.2;text-wrap:balance}
+  .beta{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 8px;border-radius:6px;background:#3a2c0c;color:#ffc94d;font-size:.72rem;font-weight:700}
+  .lead{margin:0 0 12px;font-size:1.05rem}
+  .needs{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+  .needs b{color:var(--text)}
+  .warn{margin:0 0 16px;padding:11px 14px;border-radius:10px;background:#2b2111;border:1px solid #5a4318;color:#ffd79a;font-size:.93rem}
+  .cover{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0a0d12;aspect-ratio:16/9;color:inherit;font:inherit}
+  button.cover,.thumbs button{cursor:zoom-in}
+  .cover>img{display:block;width:100%;height:100%;object-fit:contain}
+  .cover.pair{display:flex;justify-content:center;gap:16px;padding:18px 18px 0;background:#1d5479}
+  .cover.pair img{width:auto;height:150%;max-width:46%;object-fit:cover;object-position:top;border-radius:10px 10px 0 0}
+  .cover.tiles{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:20px;background:#a8431c}
+  .cover.tiles img{width:96px;height:96px}
+  .cover.tiles ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-weight:600;color:#fff;font-size:.95rem}
+  .thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding:3px 3px 8px;scrollbar-width:thin}
+  .thumbs button{flex:none;width:92px;height:54px;padding:0;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#0a0d12}
+  .thumbs button:hover{border-color:var(--accent)}
+  .thumbs img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+  .videos{list-style:none;margin:10px 0 0;padding:0;font-size:.93rem}
+  .videos li{margin:6px 0}
+  details{border-top:1px solid var(--line);padding:11px 8px}
+  details summary{cursor:pointer;color:var(--link);font-size:.93rem}
+  details p{margin:10px 0 2px;color:#c0cad4;max-width:75ch}
+  .dls{margin-top:20px}
+  dialog{border:0;padding:0;background:transparent;color:var(--text);width:min(96vw,1280px);max-width:none;max-height:none;margin:auto}
+  dialog::backdrop{background:rgba(4,7,11,.93)}
+  dialog figure{margin:0;text-align:center}
+  dialog img{max-width:100%;max-height:76vh;border-radius:10px}
+  dialog figcaption{padding:12px 0 14px}
+  .lbnav{padding:4px 0 6px;display:flex;justify-content:center;align-items:center;gap:10px}
+  .lbnav button{min-width:48px;height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:600 1rem system-ui,sans-serif;cursor:pointer}
+  .lbnav button:hover{border-color:var(--accent)}
+  .lbnav span{min-width:4em;color:var(--muted);font-variant-numeric:tabular-nums}
   .devices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
   .dev{font-size:.82rem;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
   .dev b{color:var(--accent2);font-weight:600}
@@ -67,22 +118,24 @@
   footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding:22px 0 40px}
   footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px}
   .empty{color:var(--muted);padding:30px 0}
-  @media (max-width:640px){ th:nth-child(3),td:nth-child(3){display:none} .top{flex-direction:column;align-items:flex-start} }
+  @media (max-width:640px){ th:nth-child(3),td:nth-child(3){display:none} }
+  @media (max-width:820px){ .head{grid-template-columns:minmax(0,1fr);gap:18px}
+    .hero{grid-template-columns:minmax(0,1fr);gap:0;min-height:0} .intro{padding:62px 0 0} .art{max-width:330px;margin:0 auto} }
+  @media (max-width:640px){ .card{padding:16px} .cover.tiles{aspect-ratio:auto;gap:14px;padding:16px} .cover.tiles img{width:64px;height:64px} .cover.tiles ul{font-size:.85rem} }
+  @media (prefers-reduced-motion:reduce){ .dock a{transition:none} }
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <div class="top">
-      <div class="brand">
-        <div class="logo">OLR</div>
-        <div>
-          <h1 data-i18n="title">Firmware IU1OLR</h1>
-          <p class="sub" data-i18n="subtitle">Firmware radioamatoriali per M5Stack Cardputer ADV e Tab5</p>
-        </div>
-      </div>
-      <div class="lang"><button data-l="it">IT</button><button data-l="en">EN</button></div>
+  <div class="wrap hero">
+    <div class="lang"><button data-l="it">IT</button><button data-l="en">EN</button></div>
+    <div class="intro">
+      <p class="call">IU1OLR</p>
+      <h1 data-i18n="title">Firmware per la radio, da tenere in mano</h1>
+      <p class="sub" data-i18n="subtitle"></p>
+      <nav class="dock" id="dock" aria-label="App"></nav>
     </div>
+    <img class="art" src="img/hero.webp" width="680" height="700" alt="">
   </div>
 </header>
 
@@ -113,6 +166,16 @@
   </section>
 </main>
 
+<dialog id="lb" aria-label="Immagini">
+  <figure>
+    <img id="lbimg" alt="">
+    <figcaption id="lbcap" aria-live="polite"></figcaption>
+  </figure>
+  <div class="lbnav">
+    <button id="lbprev">←</button><span id="lbn"></span><button id="lbnext">→</button><button id="lbclose"></button>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <div class="links" id="links"></div>
@@ -124,12 +187,15 @@
 <script>
 const T = {
   it: {
-    title: "Firmware IU1OLR",
-    subtitle: "Firmware radioamatoriali per M5Stack Cardputer ADV e Tab5",
+    title: "Firmware per Cardputer ADV e Tab5",
+    subtitle: "App per radioamatori, e un cubo di Rubik. Si installano dal browser con un cavo USB, oppure scarichi il .bin per M5Launcher.",
+    needs: "Cosa serve", details: "Descrizione completa", older: "Versioni precedenti", watch: "Video",
+    close: "Chiudi", prev_img: "Immagine precedente", next_img: "Immagine successiva", zoom: "Ingrandisci",
     noserial: "Il tuo browser non supporta l'installazione via USB. Usa Chrome o Edge su computer per il pulsante Installa. Puoi comunque scaricare i file .bin qui sotto.",
     all: "Tutti",
     install: "Installa",
     install_hint: "Collega il dispositivo via USB: viene installata automaticamente la versione giusta.",
+    install_one: "Collega il {d} via USB.",
     device: "Dispositivo", version: "Versione", date: "Data", download: "Scarica",
     launcher: "Launcher", full: "Completo", source: "Sorgenti",
     previous: "precedente", install_this: "Installa questa",
@@ -159,12 +225,15 @@ const T = {
     nobuild: "Nessuna build per questo dispositivo."
   },
   en: {
-    title: "IU1OLR Firmware",
-    subtitle: "Amateur radio firmware for M5Stack Cardputer ADV and Tab5",
+    title: "Firmware for Cardputer ADV and Tab5",
+    subtitle: "Ham radio apps, and one Rubik's cube. Install them from the browser with a USB cable, or download the .bin for M5Launcher.",
+    needs: "What you need", details: "Full description", older: "Previous versions", watch: "Video",
+    close: "Close", prev_img: "Previous image", next_img: "Next image", zoom: "Enlarge",
     noserial: "Your browser cannot install over USB. Use Chrome or Edge on a computer for the Install button. You can still download the .bin files below.",
     all: "All",
     install: "Install",
     install_hint: "Connect your device over USB: the right version is selected automatically.",
+    install_one: "Connect your {d} over USB.",
     device: "Device", version: "Version", date: "Date", download: "Download",
     launcher: "Launcher", full: "Full", source: "Source",
     previous: "previous", install_this: "Install this one",
@@ -198,7 +267,7 @@ const T = {
 let lang = null; try{ lang = localStorage.getItem("lang"); }catch(e){}
 if (lang!=="it" && lang!=="en") lang = (navigator.language||"").startsWith("it") ? "it" : "en";
 let filter = "all";
-let DATA = null;
+let DATA = null, MEDIA = {};
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const kb = n => n >= 1048576 ? (n/1048576).toFixed(2)+" MB" : Math.round(n/1024)+" KB";
@@ -221,44 +290,125 @@ function render(){
   const groups = DATA.groups.map(g => ({...g, shown: g.builds.filter(b => filter==="all" || b.device===filter)}))
                             .filter(g => g.shown.length);
   if (!groups.length){ grid.innerHTML = `<div class="empty">${esc(t.nobuild)}</div>`; return; }
-  grid.innerHTML = groups.map(g => `
-    <article class="card">
-      <h2>${esc(g.title[lang] || g.title.en)}</h2>
-      <p class="desc">${esc(g.desc[lang] || g.desc.en)}</p>
-      <div class="devices">${g.builds.map(b => `<span class="dev">${esc(b.device)} · <b class="ver">${esc(b.version)}</b></span>`).join("")}</div>
-      <div class="install">
-        <esp-web-install-button manifest="${esc(g.manifest)}" baud-rate="${DATA.site.baud_rate || 921600}">
-          <button slot="activate" class="btn primary">⚡ ${esc(t.install)}</button>
-        </esp-web-install-button>
-        <span class="hint">${esc(t.install_hint)}</span>
-      </div>
-      <table>
+  const open = new Set([...grid.querySelectorAll("details[open]")].map(d => d.dataset.k));
+  grid.innerHTML = groups.map(g => card(g, t)).join("");
+  grid.querySelectorAll("details").forEach(d => { if (open.has(d.dataset.k)) d.open = true; });
+}
+
+const tr = v => v && typeof v === "object" ? (v[lang] || v.en) : v;
+const img = s => "img/" + tr(s);
+
+/* Titolo senza "(BETA)", che diventa un'etichetta */
+function titleHtml(g){
+  const s = tr(g.title), b = /\s*\(BETA\)/i;
+  return esc(s.replace(b,"")) + (b.test(s) ? ' <span class="beta">BETA</span>' : "");
+}
+
+/* Immagini di una scheda: media.json. Un gruppo che non c'e' in media.json si vede senza immagini. */
+function mediaHtml(g, m, t){
+  const shots = m.shots || [], name = esc(tr(g.title));
+  let c = "";
+  const wrap = (cls, inner) => shots.length
+    ? `<button class="cover ${cls}" data-g="${esc(g.id)}" data-i="0" aria-label="${esc(t.zoom)}: ${name}">${inner}</button>`
+    : `<div class="cover ${cls}">${inner}</div>`;
+  if (m.cover) c = wrap("", `<img src="${esc(img(m.cover))}" alt="${name}" loading="lazy">`);
+  else if (m.coverPair) c = wrap("pair", m.coverPair.map(s => `<img src="${esc(img(s))}" alt="" loading="lazy">`).join(""));
+  else if (m.tiles) c = wrap("tiles", `<img src="${esc(img(m.icon))}" alt=""><ul>${tr(m.tiles).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`);
+  if (!c) return "";
+  if (shots.length) c += `<div class="thumbs">${shots.map((s,i) =>
+    `<button data-g="${esc(g.id)}" data-i="${i}" aria-label="${esc(tr(s.cap))}" title="${esc(tr(s.cap))}"><img src="${esc(img(s.src))}" alt="" loading="lazy"></button>`).join("")}</div>`;
+  if (m.videos) c += `<ul class="videos">${m.videos.map(v =>
+    `<li>▶ <a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(tr(v.title))}</a></li>`).join("")}</ul>`;
+  return `<div class="media">${c}</div>`;
+}
+
+const dl = (path, label, size) => `<a class="dl" href="${esc(path)}" download="${esc(fname(path))}">⬇ ${esc(label)} <small>${kb(size)}</small></a>`;
+
+function card(g, t){
+  const m = MEDIA[g.id] || {}, media = mediaHtml(g, m, t);
+  const older = g.shown.flatMap(b => (b.previous || []).map(p => ({b, p})));
+  const info = `
+      <div class="info">
+        <div class="name">${m.icon ? `<img src="${esc(img(m.icon))}" alt="">` : ""}<h2>${titleHtml(g)}</h2></div>
+        ${m.lead ? `<p class="lead">${esc(tr(m.lead))}</p>` : `<p class="desc">${esc(tr(g.desc))}</p>`}
+        ${m.needs ? `<p class="needs"><b>${esc(t.needs)}:</b> ${esc(tr(m.needs))}</p>` : ""}
+        <div class="devices">${g.builds.map(b => `<span class="dev">${esc(b.device)} · <b class="ver">${esc(b.version)}</b></span>`).join("")}</div>
+        ${m.warn ? `<p class="warn">${esc(tr(m.warn))}</p>` : ""}
+        <div class="install">
+          <esp-web-install-button manifest="${esc(g.manifest)}" baud-rate="${DATA.site.baud_rate || 921600}">
+            <button slot="activate" class="btn primary">⚡ ${esc(t.install)}</button>
+          </esp-web-install-button>
+          <span class="hint">${esc(g.builds.length > 1 ? t.install_hint : t.install_one.replace("{d}", g.builds[0].device))}</span>
+        </div>
+      </div>`;
+  return `
+    <article class="card" id="app-${esc(g.id)}">
+      ${media ? `<div class="head">${media}${info}</div>` : info}
+      <table class="dls">
         <thead><tr><th>${esc(t.device)}</th><th>${esc(t.version)}</th><th>${esc(t.date)}</th><th>${esc(t.download)}</th></tr></thead>
         <tbody>${g.shown.map(b => `
           <tr>
             <td>${esc(b.device)}</td>
             <td class="ver">${esc(b.version)}</td>
             <td>${esc(b.date)}</td>
-            <td>
-              ${b.launcher ? `<a class="dl" href="${esc(b.launcher)}" download="${esc(fname(b.launcher))}">⬇ ${esc(t.launcher)} <small>${kb(b.launcher_size)}</small></a>` : ""}
-              <a class="dl" href="${esc(b.full)}" download="${esc(fname(b.full))}">⬇ ${esc(t.full)} <small>${kb(b.full_size)}</small></a>
-              <a class="dl" href="${esc(b.release || b.repo)}" target="_blank" rel="noopener">GitHub</a>
-            </td>
-          </tr>${(b.previous || []).map(p => `
-          <tr class="prev">
-            <td>${esc(b.device)}</td>
-            <td class="ver">${esc(p.version)}<span class="tag">${esc(t.previous)}</span></td>
-            <td>${esc(p.date)}</td>
-            <td>
-              ${p.launcher ? `<a class="dl" href="${esc(p.launcher)}" download="${esc(fname(p.launcher))}">⬇ ${esc(t.launcher)} <small>${kb(p.launcher_size)}</small></a>` : ""}
-              <a class="dl" href="${esc(p.full)}" download="${esc(fname(p.full))}">⬇ ${esc(t.full)} <small>${kb(p.full_size)}</small></a>
-              ${p.manifest ? `<esp-web-install-button manifest="${esc(p.manifest)}" baud-rate="${DATA.site.baud_rate || 921600}"><button slot="activate" class="btn small">⚡ ${esc(t.install_this)}</button></esp-web-install-button>` : ""}
-            </td>
-          </tr>`).join("")}`).join("")}
+            <td>${b.launcher ? dl(b.launcher, t.launcher, b.launcher_size) : ""}
+              ${dl(b.full, t.full, b.full_size)}
+              <a class="dl" href="${esc(b.release || b.repo)}" target="_blank" rel="noopener">GitHub</a></td>
+          </tr>`).join("")}
         </tbody>
       </table>
-    </article>`).join("");
+      ${older.length ? `<details data-k="old-${esc(g.id)}"><summary>${esc(t.older)}</summary>
+      <table><tbody>${older.map(({b,p}) => `
+          <tr class="prev">
+            <td>${esc(b.device)}</td>
+            <td class="ver">${esc(p.version)}</td>
+            <td>${esc(p.date)}</td>
+            <td>${p.launcher ? dl(p.launcher, t.launcher, p.launcher_size) : ""}
+              ${dl(p.full, t.full, p.full_size)}
+              ${p.manifest ? `<esp-web-install-button manifest="${esc(p.manifest)}" baud-rate="${DATA.site.baud_rate || 921600}"><button slot="activate" class="btn small">⚡ ${esc(t.install_this)}</button></esp-web-install-button>` : ""}</td>
+          </tr>`).join("")}</tbody></table></details>` : ""}
+      ${m.lead ? `<details data-k="desc-${esc(g.id)}"><summary>${esc(t.details)}</summary><p>${esc(tr(g.desc))}</p></details>` : ""}
+    </article>`;
 }
+
+function dock(){
+  if (!DATA) return;
+  document.getElementById("dock").innerHTML = DATA.groups.filter(g => MEDIA[g.id] && MEDIA[g.id].icon).map(g => {
+    const n = esc(tr(g.title).replace(/\s*\(BETA\)/i,""));
+    return `<a href="#app-${esc(g.id)}" title="${n}"><img src="${esc(img(MEDIA[g.id].icon))}" alt="${n}"></a>`; }).join("");
+}
+
+/* Immagini a tutto schermo */
+const LB = document.getElementById("lb");
+let lbG = null, lbI = 0;
+function lbShow(){
+  const s = MEDIA[lbG].shots, x = s[lbI], el = document.getElementById("lbimg"), t = T[lang];
+  el.src = img(x.src); el.alt = tr(x.cap);
+  document.getElementById("lbcap").textContent = tr(x.cap);
+  document.getElementById("lbn").textContent = `${lbI+1} / ${s.length}`;
+  document.getElementById("lbclose").textContent = t.close;
+  document.getElementById("lbprev").setAttribute("aria-label", t.prev_img);
+  document.getElementById("lbnext").setAttribute("aria-label", t.next_img);
+}
+function lbStep(d){ const n = MEDIA[lbG].shots.length; lbI = (lbI + d + n) % n; lbShow(); }
+document.getElementById("grid").addEventListener("click", e => {
+  const b = e.target.closest("button[data-g]"); if (!b) return;
+  lbG = b.dataset.g; lbI = +b.dataset.i; lbShow(); LB.showModal();
+});
+document.getElementById("lbprev").onclick = () => lbStep(-1);
+document.getElementById("lbnext").onclick = () => lbStep(1);
+document.getElementById("lbclose").onclick = () => LB.close();
+LB.addEventListener("click", e => { if (e.target === LB) LB.close(); });
+LB.addEventListener("keydown", e => { if (e.key==="ArrowLeft") lbStep(-1); if (e.key==="ArrowRight") lbStep(1); });
+let tx = null;
+LB.addEventListener("touchstart", e => { tx = e.touches.length===1 ? e.touches[0].clientX : null; }, {passive:true});
+LB.addEventListener("touchend", e => { if (tx===null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 50) lbStep(d<0 ? 1 : -1); });
+
+/* L'icona in alto porta alla scheda anche se il filtro la nasconde */
+document.getElementById("dock").addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  if (!document.querySelector(a.getAttribute("href"))) document.querySelector('#filters .chip[data-f="all"]').click();
+});
 
 function footer(){
   if (!DATA) return;
@@ -272,7 +422,7 @@ function footer(){
 
 document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
   lang = b.dataset.l; try{ localStorage.setItem("lang", lang); }catch(e){}
-  applyI18n(); render(); footer();
+  applyI18n(); render(); dock(); footer();
 });
 document.querySelectorAll("#filters .chip").forEach(c => c.onclick = () => {
   filter = c.dataset.f;
@@ -282,7 +432,10 @@ document.querySelectorAll("#filters .chip").forEach(c => c.onclick = () => {
 
 if (!("serial" in navigator)) document.getElementById("noserial").style.display = "block";
 applyI18n();
-fetch("data.json", {cache:"no-store"}).then(r => r.json()).then(d => { DATA = d; render(); footer(); })
+const getJson = u => fetch(u, {cache:"no-store"}).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+Promise.all([getJson("data.json"), getJson("media.json").catch(() => ({}))])
+  .then(([d, m]) => { DATA = d; MEDIA = m; render(); dock(); footer();
+    if (location.hash.startsWith("#app-")){ const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); } })
   .catch(() => { document.getElementById("grid").innerHTML = '<div class="empty">data.json?</div>'; });
 </script>
 </body>
